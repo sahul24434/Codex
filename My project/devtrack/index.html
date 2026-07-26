@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevTrack — a job application tracker.">
+  <title>DevTrack | Job Application Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">DEV<span>TRACK</span></a>
+      <p class="tagline">JOB SEARCH, ORGANIZED</p>
+      <button class="outline-button" id="clearData" type="button">Clear all data</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow"><span></span> YOUR APPLICATION DASHBOARD</p>
+        <h1>Keep your next<br><em>opportunity</em> moving.</h1>
+        <p class="lead">Track every job application in one simple place. Your data stays in this browser.</p>
+      </div>
+      <div class="total-card"><span>Total applications</span><strong id="totalApplications">0</strong><small>Keep building your future.</small></div>
+    </section>
+
+    <section class="stats" aria-label="Application statistics">
+      <article><p>Applied</p><strong id="appliedCount">0</strong></article>
+      <article><p>Interview</p><strong id="interviewCount">0</strong></article>
+      <article><p>Offer</p><strong id="offerCount">0</strong></article>
+      <article><p>Rejected</p><strong id="rejectedCount">0</strong></article>
+    </section>
+
+    <section class="workspace">
+      <form class="application-form" id="applicationForm">
+        <div class="form-heading"><p class="eyebrow"><span></span> ADD APPLICATION</p><p>Fields marked * are required.</p></div>
+        <div class="form-grid">
+          <label>Company *<input name="company" required maxlength="60" placeholder="e.g. Google"></label>
+          <label>Job role *<input name="role" required maxlength="80" placeholder="e.g. Frontend Developer"></label>
+          <label>Location<input name="location" maxlength="60" placeholder="e.g. Chennai / Remote"></label>
+          <label>Date applied *<input name="date" type="date" required></label>
+          <label>Status *
+            <select name="status" required>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+          <label>Application link<input name="link" type="url" maxlength="300" placeholder="https://..."></label>
+          <label class="full-width">Notes<textarea name="notes" maxlength="300" rows="3" placeholder="Interview date, contacts, next steps..."></textarea></label>
+        </div>
+        <button class="primary-button" type="submit">+ Save application</button>
+      </form>
+
+      <section class="applications" aria-labelledby="applicationsHeading">
+        <div class="list-header">
+          <div><p class="eyebrow"><span></span> MY APPLICATIONS</p><h2 id="applicationsHeading">Your progress</h2></div>
+          <select id="statusFilter" aria-label="Filter applications by status">
+            <option value="All">All statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div id="applicationList" class="application-list"></div>
+      </section>
+    </section>
+  </main>
+  <template id="applicationTemplate">
+    <article class="application-card">
+      <div class="card-main"><div class="card-title"><h3></h3><span class="status"></span></div><p class="role"></p><p class="meta"></p><p class="notes"></p></div>
+      <div class="card-actions"><a class="job-link" target="_blank" rel="noreferrer">View job ↗</a><button class="delete-button" type="button">Delete</button></div>
+    </article>
+  </template>
+  <script src="script.js"></script>
+</body>
+</html>
